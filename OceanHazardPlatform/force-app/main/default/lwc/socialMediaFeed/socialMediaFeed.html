@@ -1,0 +1,37 @@
+<template>
+  <lightning-card title="📱 Social Media Feed" 
+                  icon-name="utility:share">
+    <div class="slds-p-around_medium">
+      <template for:each={posts} for:item="post">
+        <div key={post.Id} 
+             class="slds-box slds-m-bottom_small">
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+              <p class="slds-text-heading_small">
+                {post.Platform__c}
+              </p>
+              <p class="slds-text-body_regular 
+                         slds-m-top_x-small">
+                {post.Post_Content__c}
+              </p>
+              <p class="slds-text-body_small 
+                         slds-m-top_x-small"
+                 style="color: gray;">
+                Keywords: {post.Hazard_Keywords__c}
+              </p>
+            </div>
+            <div class="slds-col slds-no-flex">
+              <lightning-badge 
+                label={post.Sentiment__c}>
+              </lightning-badge>
+              <p class="slds-text-body_small 
+                         slds-m-top_x-small">
+                👍 {post.Engagement_Score__c}
+              </p>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

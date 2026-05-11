@@ -1,0 +1,42 @@
+<template>
+  <lightning-card title="🚨 Active Alerts" 
+                  icon-name="utility:warning">
+    <div class="slds-p-around_medium">
+      <template if:true={alerts}>
+        <template for:each={alerts} for:item="alert">
+          <div key={alert.Id} 
+               class="slds-box slds-m-bottom_small"
+               style="border-left: 4px solid red;">
+            <div class="slds-grid">
+              <div class="slds-col">
+                <p class="slds-text-heading_small">
+                  {alert.Alert_Type__c}
+                </p>
+                <p class="slds-text-body_small">
+                  Severity: {alert.Severity__c}
+                </p>
+                <p class="slds-text-body_small">
+                  District: {alert.Target_District__c}
+                </p>
+                <p class="slds-text-body_regular 
+                           slds-m-top_small">
+                  {alert.Message__c}
+                </p>
+              </div>
+              <div class="slds-col slds-no-flex">
+                <lightning-badge 
+                  label={alert.Status__c}>
+                </lightning-badge>
+              </div>
+            </div>
+          </div>
+        </template>
+      </template>
+      <template if:false={hasAlerts}>
+        <p class="slds-text-color_weak">
+          No active alerts at this time.
+        </p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

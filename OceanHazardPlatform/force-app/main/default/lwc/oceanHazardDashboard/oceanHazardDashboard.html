@@ -1,0 +1,76 @@
+<template>
+    <div class="app">
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">🌊</div>
+                <div>
+                    <div class="title">INCOIS HazardNet</div>
+                    <div class="subtitle">Ministry of Earth Sciences</div>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <button class={navDashClass} onclick={showDashboard}>Dashboard</button>
+                <button class={navReportClass} onclick={showReports}>Reports</button>
+                <button class={navAlertClass} onclick={showAlerts}>Alerts</button>
+                <button class={navSocialClass} onclick={showSocial}>Social</button>
+            </div>
+
+            <div class="nav-right">
+                <div class="alert-badge">
+                    🔴 {alertCount} Alerts
+                </div>
+                <button class="primary-btn" onclick={scrollToForm}>
+                    + Report Hazard
+                </button>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Ocean Hazard Platform</h1>
+            <p>Real-time hazard reporting and monitoring system</p>
+        </section>
+
+        <!-- MAIN -->
+        <div class="container">
+
+            <!-- LEFT FORM -->
+            <div class="card">
+                <h3>Report Hazard</h3>
+
+                <select onchange={handleHazardType} class="input">
+                    <option value="">Select hazard</option>
+                    <option>Tsunami</option>
+                    <option>Flood</option>
+                </select>
+
+                <input type="text" placeholder="Name" class="input"
+                       value={reporterName} onchange={handleName}/>
+
+                <textarea class="input"
+                          placeholder="Description"
+                          onchange={handleDescription}></textarea>
+
+                <button class="primary-btn" onclick={handleSubmit}>
+                    Submit
+                </button>
+            </div>
+
+            <!-- RIGHT MAP -->
+            <div class="card">
+                <h3>Live Map</h3>
+
+                <lightning-map
+                    map-markers={mapMarkers}
+                    zoom-level="7"
+                    center={mapCenter}>
+                </lightning-map>
+            </div>
+
+        </div>
+
+    </div>
+</template>

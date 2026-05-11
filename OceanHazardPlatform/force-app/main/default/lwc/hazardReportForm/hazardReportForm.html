@@ -1,0 +1,108 @@
+<template>
+  <lightning-card title="🌊 Report Ocean Hazard" icon-name="utility:warning">
+    <div class="slds-p-around_medium">
+
+      <lightning-combobox
+        label="Hazard Type"
+        value={hazardType}
+        placeholder="Select hazard type"
+        options={hazardTypeOptions}
+        onchange={handleHazardType}
+        required>
+      </lightning-combobox>
+
+      <lightning-combobox
+        label="Severity"
+        value={severity}
+        placeholder="Select severity"
+        options={severityOptions}
+        onchange={handleSeverity}
+        required>
+      </lightning-combobox>
+
+      <lightning-input
+        label="District"
+        value={district}
+        onchange={handleDistrict}
+        required>
+      </lightning-input>
+
+      <lightning-input
+        label="Your Name"
+        value={reporterName}
+        onchange={handleReporterName}>
+      </lightning-input>
+
+      <lightning-input
+        type="email"
+        label="Your Email"
+        value={reporterEmail}
+        onchange={handleReporterEmail}>
+      </lightning-input>
+
+      <lightning-textarea
+        label="Description"
+        value={description}
+        placeholder="Describe what you see..."
+        onchange={handleDescription}
+        required>
+      </lightning-textarea>
+
+      <lightning-input
+        type="number"
+        label="Latitude"
+        value={latitude}
+        step="0.00000001"
+        onchange={handleLatitude}>
+      </lightning-input>
+
+      <lightning-input
+        type="number"
+        label="Longitude"
+        value={longitude}
+        step="0.00000001"
+        onchange={handleLongitude}>
+      </lightning-input>
+
+      <div class="slds-m-top_small">
+        <lightning-button
+          label="Get My Location"
+          icon-name="utility:location"
+          onclick={getLocation}>
+        </lightning-button>
+      </div>
+
+      <template if:true={locationStatus}>
+        <p class="slds-text-color_success slds-m-top_small">
+          {locationStatus}
+        </p>
+      </template>
+
+      <lightning-file-upload
+        label="Upload Photo / Video"
+        name="hazardMedia"
+        accept=".jpg,.jpeg,.png,.mp4"
+        record-id={recordId}
+        multiple
+        class="slds-m-top_small">
+      </lightning-file-upload>
+
+      <div class="slds-m-top_medium">
+        <lightning-button
+          label="Submit Report"
+          variant="brand"
+          icon-name="utility:upload"
+          onclick={handleSubmit}
+          disabled={isSubmitting}>
+        </lightning-button>
+      </div>
+
+      <template if:true={successMessage}>
+        <div class="slds-notify slds-notify_alert slds-alert_info slds-m-top_small">
+          {successMessage}
+        </div>
+      </template>
+
+    </div>
+  </lightning-card>
+</template>

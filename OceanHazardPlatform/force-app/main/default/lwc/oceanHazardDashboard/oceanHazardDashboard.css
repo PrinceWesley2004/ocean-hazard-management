@@ -1,0 +1,104 @@
+.app {
+    background: #030a14;
+    min-height: 100vh;
+    color: #e6edf3;
+    font-family: 'Salesforce Sans', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #0a1628;
+    border-bottom: 1px solid #1f2937;
+}
+
+.logo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.logo-icon {
+    background: #388bfd;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.title {
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #8b949e;
+}
+
+/* NAV BUTTONS */
+.nav-links button {
+    margin: 0 5px;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: #8b949e;
+    cursor: pointer;
+}
+
+.nav-active {
+    background: #388bfd;
+    color: white;
+    border-radius: 6px;
+}
+
+/* RIGHT */
+.nav-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.alert-badge {
+    color: #f85149;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+/* MAIN */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #0a1628;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* INPUT */
+.input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #030a14;
+    border: 1px solid #1f2937;
+    color: white;
+}
+
+/* BUTTON */
+.primary-btn {
+    background: #388bfd;
+    border: none;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+}

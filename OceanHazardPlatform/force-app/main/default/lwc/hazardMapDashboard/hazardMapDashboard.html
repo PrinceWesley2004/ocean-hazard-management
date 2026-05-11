@@ -1,0 +1,70 @@
+<template>
+  <lightning-card title="🗺️ Live Hazard Map" icon-name="utility:map">
+    <div class="slds-p-around_small">
+
+      <!-- Filter bar -->
+      <div class="slds-grid slds-gutters slds-m-bottom_small">
+        <div class="slds-col">
+          <lightning-combobox
+            label="Filter by Severity"
+            value={filterSeverity}
+            options={severityOptions}
+            onchange={handleSeverityFilter}>
+          </lightning-combobox>
+        </div>
+        <div class="slds-col">
+          <lightning-combobox
+            label="Filter by Hazard Type"
+            value={filterType}
+            options={hazardTypeOptions}
+            onchange={handleTypeFilter}>
+          </lightning-combobox>
+        </div>
+        <div class="slds-col slds-align-bottom">
+          <lightning-button
+            label="Reset Filters"
+            onclick={resetFilters}>
+          </lightning-button>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="slds-grid slds-gutters slds-m-bottom_small">
+        <div class="slds-col slds-size_1-of-4">
+          <div class="slds-box slds-theme_shade slds-text-align_center">
+            <p class="slds-text-heading_small">{totalReports}</p>
+            <p class="slds-text-body_small">Total Reports</p>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-4">
+          <div class="slds-box slds-theme_error slds-text-align_center">
+            <p class="slds-text-heading_small">{criticalCount}</p>
+            <p class="slds-text-body_small">Critical</p>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-4">
+          <div class="slds-box slds-theme_warning slds-text-align_center">
+            <p class="slds-text-heading_small">{hotspotCount}</p>
+            <p class="slds-text-body_small">Hotspots</p>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-4">
+          <div class="slds-box slds-theme_success slds-text-align_center">
+            <p class="slds-text-heading_small">{verifiedCount}</p>
+            <p class="slds-text-body_small">Verified</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <lightning-map
+        map-markers={mapMarkers}
+        zoom-level={zoomLevel}
+        center={mapCenter}
+        list-view="visible"
+        style="height: 500px;">
+      </lightning-map>
+
+    </div>
+  </lightning-card>
+</template>
